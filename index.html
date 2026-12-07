@@ -25,6 +25,16 @@
         --ochre: #a86f14;
         --ochre-soft: #f7ecd4;
         --good: #2e6b46;
+        --c-seg: #c62f2f;
+        --c-haiti: #0f766e;
+        --c-ajuda: #2e7d32;
+        --c-pessoal: #7e3fa3;
+        --c-gov: #1d4e89;
+        --c-inst: #c2570a;
+        --c-btc: #9c6d00;
+        --c-midia: #c2255c;
+        --c-asmr: #7a4a21;
+        --c-outros: #878d96;
         --radius: 10px;
         --shadow: 0 1px 2px rgba(27,30,35,.06), 0 4px 14px rgba(27,30,35,.05);
       }
@@ -42,6 +52,16 @@
           --ochre: #e0aa4e;
           --ochre-soft: #3a2f18;
           --good: #7fc79b;
+          --c-seg: #f0766c;
+          --c-haiti: #2dd4bf;
+          --c-ajuda: #7bc47f;
+          --c-pessoal: #c99ae8;
+          --c-gov: #8db4e8;
+          --c-inst: #ffa726;
+          --c-btc: #e5b84e;
+          --c-midia: #f783ac;
+          --c-asmr: #c99a6b;
+          --c-outros: #767d87;
           --shadow: 0 1px 2px rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.25);
         }
       }
@@ -104,7 +124,6 @@
 
       /* ---------- Charts ---------- */
       .chart-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
-      @media (min-width: 860px) { .chart-grid { grid-template-columns: 1.9fr 1fr; } }
       .panel {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
         padding: 18px; box-shadow: var(--shadow);
@@ -114,8 +133,20 @@
       .panel svg { width: 100%; height: auto; display: block; }
       .axis-label { font-size: 10.5px; fill: var(--ink-3); font-family: "IBM Plex Mono", monospace; }
       .grid-line { stroke: var(--line); stroke-width: 1; }
-      .dot { fill: var(--accent); opacity: .72; }
+      .dot { opacity: .8; }
+      .dot.outros { opacity: .38; }
       .dot:hover { opacity: 1; }
+      .scope-tag {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: 12.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+        color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 4px 12px; margin-bottom: 16px;
+      }
+      .scope-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
+      .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+      .legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
+      .swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; display: inline-block; }
+      .tdot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 8px; vertical-align: baseline; }
       .bar-row { display: grid; grid-template-columns: 92px 1fr 74px; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
       .bar-row:last-child { border-bottom: none; }
       .bar-row .bl { font-size: 14px; font-weight: 600; }
@@ -125,16 +156,30 @@
       .bar-fill.ochre { background: var(--ochre); }
 
       /* ---------- Filters & posts ---------- */
+      .sub-title { font-size: 20px; margin: 26px 0 10px; }
       .filters {
-        display: grid; gap: 10px; margin-bottom: 16px;
+        display: grid; gap: 12px; margin-bottom: 16px;
         grid-template-columns: 1fr;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px; box-shadow: var(--shadow);
       }
-      @media (min-width: 720px) { .filters { grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr; } }
-      .filters label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+      @media (min-width: 640px) { .filters { grid-template-columns: repeat(2, 1fr); } .filters .f-wide { grid-column: span 2; } }
+      @media (min-width: 1020px) { .filters { grid-template-columns: repeat(4, 1fr); } }
+      .filters label, .filters .f-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
       .filters input, .filters select {
         width: 100%; padding: 8px 10px; font-size: 15px; color: var(--ink);
-        background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+        background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
       }
+      .f-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .f-actions { display: flex; align-items: end; }
+      button.clear {
+        background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 8px; padding: 9px 18px; font-size: 14.5px; font-weight: 600;
+        cursor: pointer; min-height: 40px; width: 100%;
+      }
+      button.clear:hover { border-color: var(--accent); color: var(--accent); }
+      .scatter-panel { margin-bottom: 18px; }
+      .scatter-count { font-weight: 600; color: var(--ink); }
       .result-count { font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
       .result-count b { color: var(--ink); }
       .posts { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -159,8 +204,10 @@
       .post .num .t { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
       .post .themes { display: flex; flex-wrap: wrap; gap: 5px; }
       .chip {
-        font-size: 12px; padding: 2px 8px; border-radius: 999px;
-        border: 1px solid var(--line); color: var(--ink-2); background: var(--surface-2);
+        font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+        border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+        color: var(--tc, var(--ink-2));
+        background: color-mix(in srgb, currentColor 11%, transparent);
       }
       .post .open {
         align-self: flex-start; font-weight: 600; font-size: 14px; text-decoration: none;
@@ -244,6 +291,7 @@
         </div>
         <nav class="toc">
           <a href="#visao-geral">Visão geral</a>
+          <a href="#filtros">Filtros</a>
           <a href="#explorar">Explorar posts</a>
           <a href="#sobre-ele">Posts sobre ele</a>
           <a href="#temas">Temas</a>
@@ -256,14 +304,10 @@
       <section id="visao-geral">
         <div class="sec-head"><span class="sec-num">01</span><h2>Visão geral</h2></div>
         <p class="sec-sub">Os números do corpus como ele está hoje. A taxa por 1.000 seguidores usa uma base constante de 15.044.458 seguidores (retrato da coleta) para todos os posts, para que posts de anos diferentes sejam comparáveis.</p>
+        <span class="scope-tag">Corpus inteiro — não muda com os filtros</span>
         <div class="stats" id="stats"></div>
 
         <div class="chart-grid">
-          <div class="panel">
-            <h3>Engajamento por post ao longo do tempo</h3>
-            <p class="cap">Cada ponto é um post; o eixo vertical é a taxa de engajamento (curtidas + comentários) por 1.000 seguidores. Passe o cursor sobre um ponto para ver os detalhes.</p>
-            <div id="scatter"></div>
-          </div>
           <div class="panel">
             <h3>Tipo de mídia</h3>
             <p class="cap">Taxa média por 1.000 seguidores em cada formato, nos 1022 posts do corpus principal.</p>
@@ -276,10 +320,20 @@
       <section id="explorar">
         <div class="sec-head"><span class="sec-num">02</span><h2>Explorar posts</h2></div>
         <p class="sec-sub">Todos os 1022 posts do corpus principal — só de @nayibbukele —, com data, formato, legenda original em espanhol, curtidas, comentários e taxa por 1.000 seguidores. Os 11 posts de outras contas que vieram na mesma coleta estão na seção seguinte, fora destes totais. O arquivo de coleta não traz a URL da imagem ou do vídeo de cada post, por isso cada cartão abre o conteúdo original no Instagram.</p>
+        <h3 class="sub-title" id="filtros">Filtros</h3>
+        <p class="sec-sub" style="margin-bottom:14px">Os filtros abaixo valem para o gráfico e para a lista de posts logo em seguida. Os totais da Visão geral e a seção Temas, no fim da página, são sempre do corpus inteiro.</p>
         <div class="filters">
-          <div>
+          <div class="f-wide">
             <label for="f-search">Buscar na legenda</label>
             <input id="f-search" type="search" placeholder="Ex.: Haití, CECOT, bitcoin…" />
+          </div>
+          <div>
+            <label for="f-date-from">Data do post — de</label>
+            <input id="f-date-from" type="date" min="2017-12-04" max="2026-12-03" />
+          </div>
+          <div>
+            <label for="f-date-to">Data do post — até</label>
+            <input id="f-date-to" type="date" min="2017-12-04" max="2026-12-03" />
           </div>
           <div>
             <label for="f-year">Ano</label>
@@ -298,6 +352,10 @@
             </select>
           </div>
           <div>
+            <label for="f-theme">Tema</label>
+            <select id="f-theme"><option value="">Todos</option></select>
+          </div>
+          <div>
             <label for="f-type">Tipo</label>
             <select id="f-type">
               <option value="">Todos</option>
@@ -307,8 +365,18 @@
             </select>
           </div>
           <div>
-            <label for="f-theme">Tema</label>
-            <select id="f-theme"><option value="">Todos</option></select>
+            <span class="f-label" id="f-likes-label">Curtidas</span>
+            <div class="f-pair" role="group" aria-labelledby="f-likes-label">
+              <input id="f-likes-min" type="number" min="0" step="1" placeholder="Mais de" aria-label="Curtidas — mais de" />
+              <input id="f-likes-max" type="number" min="0" step="1" placeholder="Menos de" aria-label="Curtidas — menos de" />
+            </div>
+          </div>
+          <div>
+            <span class="f-label" id="f-comments-label">Comentários</span>
+            <div class="f-pair" role="group" aria-labelledby="f-comments-label">
+              <input id="f-comments-min" type="number" min="0" step="1" placeholder="Mais de" aria-label="Comentários — mais de" />
+              <input id="f-comments-max" type="number" min="0" step="1" placeholder="Menos de" aria-label="Comentários — menos de" />
+            </div>
           </div>
           <div>
             <label for="f-sort">Ordenar por</label>
@@ -320,7 +388,18 @@
               <option value="rate-desc">Maior taxa / 1.000</option>
             </select>
           </div>
+          <div class="f-actions">
+            <button class="clear" id="btn-clear" type="button">Limpar filtros</button>
+          </div>
         </div>
+
+        <div class="panel scatter-panel">
+          <h3>Engajamento por post ao longo do tempo</h3>
+          <p class="cap">Cada ponto é um post, colorido pelo <strong>tema principal</strong> do post; o eixo vertical é a taxa de engajamento (curtidas + comentários) por 1.000 seguidores. O gráfico acompanha os filtros acima. <span class="scatter-count" id="scatter-count"></span> Passe o cursor sobre um ponto para ver os detalhes.</p>
+          <div id="scatter"></div>
+          <div class="legend" id="theme-legend" aria-label="Legenda de cores por tema"></div>
+        </div>
+
         <p class="result-count" id="result-count"></p>
         <div class="posts" id="posts"></div>
         <div class="more-row"><button class="more" id="btn-more" type="button">Mostrar mais posts</button></div>
@@ -346,11 +425,13 @@
       <!-- ============ 4. TEMAS ============ -->
       <section id="temas">
         <div class="sec-head"><span class="sec-num">04</span><h2>Temas</h2></div>
-        <p class="sec-sub">Distribuição temática do corpus e, na tabela, o desempenho médio de cada tema nos 1022 posts do corpus principal.</p>
+        <p class="sec-sub">Distribuição temática do corpus e, na tabela, o desempenho médio de cada tema nos 1022 posts do corpus principal. As cores são as mesmas do gráfico e dos selos dos cartões.</p>
+        <span class="scope-tag">Corpus inteiro — não muda com os filtros</span>
         <div class="panel">
           <h3>Posts por tema — 1022 posts</h3>
           <p class="cap">Um post pode ter mais de um tema; por isso a soma das barras passa de 1022.</p>
           <div id="theme-bars"></div>
+          <div class="legend" id="theme-legend-2" aria-label="Legenda de cores por tema"></div>
         </div>
         <div class="panel" style="margin-top:12px">
           <h3>Desempenho médio por tema — 1022 posts</h3>
@@ -421,6 +502,42 @@
       var TYPE_LABEL = { video: 'Vídeo', image: 'Imagem', carousel: 'Carrossel' };
       var MONTHS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 
+      /* ---------- Cores por tema ---------- */
+      var THEME_ORDER = [
+        'Segurança / gangues', 'Haiti / missão internacional', 'Ajuda humanitária',
+        'Pessoal / família', 'Governo / realizações', 'Institucional / educação',
+        'Bitcoin / economia', 'Mídia / ONGs / direitos humanos', 'ASMR / entretenimento',
+        'Outros / sem tema detectado'
+      ];
+      var THEME_VAR = {
+        'Segurança / gangues': '--c-seg',
+        'Haiti / missão internacional': '--c-haiti',
+        'Ajuda humanitária': '--c-ajuda',
+        'Pessoal / família': '--c-pessoal',
+        'Governo / realizações': '--c-gov',
+        'Institucional / educação': '--c-inst',
+        'Bitcoin / economia': '--c-btc',
+        'Mídia / ONGs / direitos humanos': '--c-midia',
+        'ASMR / entretenimento': '--c-asmr',
+        'Outros / sem tema detectado': '--c-outros'
+      };
+      var _cs = getComputedStyle(document.documentElement);
+      function themeColor(name) {
+        var v = THEME_VAR[name];
+        return v ? _cs.getPropertyValue(v).trim() : _cs.getPropertyValue('--c-outros').trim();
+      }
+      function primaryTheme(p) {
+        return (p.themes && p.themes.length) ? p.themes[0] : 'Outros / sem tema detectado';
+      }
+      function chipHtml(t) {
+        return '<span class="chip" style="--tc:' + themeColor(t) + '">' + esc(t) + '</span>';
+      }
+      function legendHtml() {
+        return THEME_ORDER.map(function (t) {
+          return '<span class="legend-item"><span class="swatch" style="background:' + themeColor(t) + '"></span>' + esc(t) + '</span>';
+        }).join('');
+      }
+
       function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
           return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -444,7 +561,7 @@
           var cap = p.caption
             ? '<p class="caption">' + esc(p.caption) + '</p>'
             : '<p class="caption none">Post sem legenda.</p>';
-          var themes = (p.themes || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
+          var themes = (p.themes || []).map(chipHtml).join('');
           return '<article class="post">' +
             '<div class="top"><span class="date">' + dateLabel(p.date) + '</span>' +
             '<span class="badge' + (p.media_type !== 'video' ? ' img' : '') + '">' + TYPE_LABEL[p.media_type] + '</span></div>' +
@@ -480,35 +597,45 @@
         }).join('');
       })();
 
-      /* ---------- Scatter chart ---------- */
-      (function () {
+      /* ---------- Scatter chart (filtrado, colorido por tema) ---------- */
+      var drawScatter = (function () {
         var W = 720, H = 300, padL = 46, padR = 12, padT = 12, padB = 30;
         var times = POSTS.map(function (p) { return new Date(p.date.replace(' ', 'T')).getTime(); });
         var tMin = Math.min.apply(null, times), tMax = Math.max.apply(null, times);
         var yMax = Math.ceil(Math.max.apply(null, POSTS.map(function (p) { return p.rate_per_1000; })) / 20) * 20;
         function X(t) { return padL + (t - tMin) / (tMax - tMin) * (W - padL - padR); }
         function Y(v) { return H - padB - v / yMax * (H - padT - padB); }
-        var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de dispersão da taxa de engajamento por post ao longo do tempo">';
-        for (var g = 0; g <= 4; g++) {
-          var v = yMax * g / 4, y = Y(v);
-          s += '<line class="grid-line" x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '"/>';
-          s += '<text class="axis-label" x="' + (padL - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + Math.round(v) + '</text>';
-        }
-        [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].forEach(function (yr) {
-          var t = new Date(yr, 0, 1).getTime();
-          if (t > tMin && t < tMax) {
-            s += '<text class="axis-label" x="' + X(t) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + '</text>';
+        return function (posts) {
+          var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de dispersão da taxa de engajamento por post ao longo do tempo, colorido pelo tema principal de cada post">';
+          for (var g = 0; g <= 4; g++) {
+            var v = yMax * g / 4, y = Y(v);
+            s += '<line class="grid-line" x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '"/>';
+            s += '<text class="axis-label" x="' + (padL - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + Math.round(v) + '</text>';
           }
-        });
-        s += '<text class="axis-label" x="' + X(tMin) + '" y="' + (H - 8) + '">dez 2017</text>';
-        POSTS.forEach(function (p) {
-          var t = new Date(p.date.replace(' ', 'T')).getTime();
-          s += '<circle class="dot" cx="' + X(t).toFixed(1) + '" cy="' + Y(p.rate_per_1000).toFixed(1) + '" r="3.6"><title>' +
-            esc(dateLabel(p.date) + ' · taxa ' + fmt2.format(p.rate_per_1000) + '/1.000 · ' + fmt.format(p.likes) + ' curtidas · ' + (p.caption ? p.caption.slice(0, 80) : 'sem legenda')) + '</title></circle>';
-        });
-        s += '</svg>';
-        document.getElementById('scatter').innerHTML = s;
+          [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].forEach(function (yr) {
+            var t = new Date(yr, 0, 1).getTime();
+            if (t > tMin && t < tMax) {
+              s += '<text class="axis-label" x="' + X(t) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + '</text>';
+            }
+          });
+          s += '<text class="axis-label" x="' + X(tMin) + '" y="' + (H - 8) + '">dez 2017</text>';
+          posts.forEach(function (p) {
+            var t = new Date(p.date.replace(' ', 'T')).getTime();
+            var main = primaryTheme(p);
+            var themeTxt = (p.themes && p.themes.length > 1)
+              ? 'Temas: ' + p.themes.join(' · ') + ' (principal: ' + main + ')'
+              : 'Tema: ' + main;
+            s += '<circle class="dot' + (main === 'Outros / sem tema detectado' ? ' outros' : '') + '" fill="' + themeColor(main) + '" cx="' + X(t).toFixed(1) + '" cy="' + Y(p.rate_per_1000).toFixed(1) + '" r="3.6"><title>' +
+              esc(dateLabel(p.date) + ' · taxa ' + fmt2.format(p.rate_per_1000) + '/1.000 · ' + fmt.format(p.likes) + ' curtidas · ' + fmt.format(p.comments) + ' comentários · ' + themeTxt + ' · ' + (p.caption ? p.caption.slice(0, 80) : 'sem legenda')) + '</title></circle>';
+          });
+          s += '</svg>';
+          document.getElementById('scatter').innerHTML = s;
+          document.getElementById('scatter-count').textContent =
+            'Mostrando ' + fmt.format(posts.length) + ' de ' + fmt.format(POSTS.length) + ' posts.';
+        };
       })();
+      document.getElementById('theme-legend').innerHTML = legendHtml();
+      document.getElementById('theme-legend-2').innerHTML = legendHtml();
 
       /* ---------- Media bars ---------- */
       (function () {
@@ -541,9 +668,8 @@
           .sort(function (a, b) { return b.n - a.n; });
         var max = rows[0].n;
         document.getElementById('theme-bars').innerHTML = rows.map(function (r) {
-          var ochre = r.k.indexOf('Outros') === 0 ? ' ochre' : '';
-          return '<div class="bar-row" style="grid-template-columns:210px 1fr 52px"><span class="bl" style="font-weight:500;font-size:13.5px">' + esc(r.k) + '</span>' +
-            '<span class="bar-track"><span class="bar-fill' + ochre + '" style="display:block;width:' + (r.n / max * 100).toFixed(1) + '%"></span></span>' +
+          return '<div class="bar-row" style="grid-template-columns:210px 1fr 52px"><span class="bl" style="font-weight:500;font-size:13.5px"><span class="tdot" style="background:' + themeColor(r.k) + '"></span>' + esc(r.k) + '</span>' +
+            '<span class="bar-track"><span class="bar-fill" style="display:block;background:' + themeColor(r.k) + ';width:' + (r.n / max * 100).toFixed(1) + '%"></span></span>' +
             '<span class="bv">' + r.n + '</span></div>';
         }).join('');
 
@@ -552,7 +678,7 @@
           return { k: k, n: t.n, likes: t.avg_likes, rate: t.avg_rate_per_1000 };
         }).sort(function (a, b) { return b.rate - a.rate; });
         document.querySelector('#theme-table tbody').innerHTML = trows.map(function (r) {
-          return '<tr><td>' + esc(r.k) + '</td><td class="num" data-label="Posts">' + r.n + '</td><td class="num" data-label="Curtidas (média)">' + fmt.format(Math.round(r.likes)) + '</td><td class="num" data-label="Taxa / 1.000 (média)">' + fmt2.format(r.rate) + '</td></tr>';
+          return '<tr><td><span class="tdot" style="background:' + themeColor(r.k) + '"></span>' + esc(r.k) + '</td><td class="num" data-label="Posts">' + r.n + '</td><td class="num" data-label="Curtidas (média)">' + fmt.format(Math.round(r.likes)) + '</td><td class="num" data-label="Taxa / 1.000 (média)">' + fmt2.format(r.rate) + '</td></tr>';
         }).join('');
 
         var sel = document.getElementById('f-theme');
@@ -569,14 +695,32 @@
         search: document.getElementById('f-search'), year: document.getElementById('f-year'),
         type: document.getElementById('f-type'), theme: document.getElementById('f-theme'),
         sort: document.getElementById('f-sort'), list: document.getElementById('posts'),
-        count: document.getElementById('result-count'), more: document.getElementById('btn-more')
+        count: document.getElementById('result-count'), more: document.getElementById('btn-more'),
+        dateFrom: document.getElementById('f-date-from'), dateTo: document.getElementById('f-date-to'),
+        likesMin: document.getElementById('f-likes-min'), likesMax: document.getElementById('f-likes-max'),
+        commentsMin: document.getElementById('f-comments-min'), commentsMax: document.getElementById('f-comments-max'),
+        clear: document.getElementById('btn-clear')
       };
+      function numVal(el) {
+        var v = parseFloat(el.value);
+        return isNaN(v) ? null : v;
+      }
       function filtered() {
         var q = els.search.value.trim().toLowerCase();
+        var dFrom = els.dateFrom.value, dTo = els.dateTo.value;
+        var lMin = numVal(els.likesMin), lMax = numVal(els.likesMax);
+        var cMin = numVal(els.commentsMin), cMax = numVal(els.commentsMax);
         var out = POSTS.filter(function (p) {
+          var day = p.date.slice(0, 10);
+          if (dFrom && day < dFrom) return false;
+          if (dTo && day > dTo) return false;
           if (els.year.value && p.date.slice(0, 4) !== els.year.value) return false;
           if (els.type.value && p.media_type !== els.type.value) return false;
           if (els.theme.value && (p.themes || []).indexOf(els.theme.value) === -1) return false;
+          if (lMin !== null && !(p.likes > lMin)) return false;
+          if (lMax !== null && !(p.likes < lMax)) return false;
+          if (cMin !== null && !(p.comments > cMin)) return false;
+          if (cMax !== null && !(p.comments < cMax)) return false;
           if (q && (p.caption || '').toLowerCase().indexOf(q) === -1) return false;
           return true;
         });
@@ -595,7 +739,7 @@
         var cap = p.caption
           ? '<p class="caption">' + esc(p.caption) + '</p>'
           : '<p class="caption none">Post sem legenda.</p>';
-        var themes = (p.themes || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
+        var themes = (p.themes || []).map(chipHtml).join('');
         return '<article class="post">' +
           '<div class="top"><span class="date">' + dateLabel(p.date) + '</span>' +
           '<span class="badge' + (p.media_type !== 'video' ? ' img' : '') + '">' + TYPE_LABEL[p.media_type] + '</span></div>' +
@@ -611,18 +755,27 @@
       }
       function render() {
         var out = filtered();
-        els.count.innerHTML = '<b>' + out.length + '</b> ' + (out.length === 1 ? 'post encontrado' : 'posts encontrados') + ' com os filtros atuais.';
+        drawScatter(out);
+        els.count.innerHTML = '<b>' + fmt.format(out.length) + '</b> ' + (out.length === 1 ? 'post encontrado' : 'posts encontrados') + ' com os filtros atuais.';
         if (!out.length) {
-          els.list.innerHTML = '<div class="empty">Nenhum post combina com esses filtros. Tente limpar a busca ou trocar o tema.</div>';
+          els.list.innerHTML = '<div class="empty">Nenhum post combina com esses filtros. Tente ampliar o intervalo ou usar o botão “Limpar filtros”.</div>';
         } else {
           els.list.innerHTML = out.slice(0, shown).map(postCard).join('');
         }
         els.more.style.display = out.length > shown ? '' : 'none';
       }
+      var filterEls = [els.search, els.year, els.type, els.theme, els.sort,
+        els.dateFrom, els.dateTo, els.likesMin, els.likesMax, els.commentsMin, els.commentsMax];
       ['input', 'change'].forEach(function (ev) {
-        [els.search, els.year, els.type, els.theme, els.sort].forEach(function (el) {
+        filterEls.forEach(function (el) {
           el.addEventListener(ev, function () { shown = PAGE; render(); });
         });
+      });
+      els.clear.addEventListener('click', function () {
+        filterEls.forEach(function (el) { el.value = ''; });
+        els.sort.value = 'date-desc';
+        shown = PAGE;
+        render();
       });
       els.more.addEventListener('click', function () { shown += PAGE; render(); });
       render();
